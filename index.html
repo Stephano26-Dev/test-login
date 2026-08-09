@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion</title>
+    <title>Connexion - Test App</title>
 
     <style>
         * {
@@ -17,19 +17,26 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
         }
 
         .login-box {
-            width: 350px;
+            width: 360px;
             background: white;
             padding: 35px;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.15);
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
         }
 
         h1 {
             text-align: center;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #777;
             margin-bottom: 30px;
         }
 
@@ -41,18 +48,23 @@
 
         input {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             margin-bottom: 18px;
             border: 1px solid #ccc;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #2563eb;
         }
 
         button {
             width: 100%;
-            padding: 12px;
+            padding: 13px;
             border: none;
-            border-radius: 6px;
+            border-radius: 7px;
             background: #2563eb;
             color: white;
             font-size: 16px;
@@ -66,6 +78,7 @@
         #message {
             text-align: center;
             margin-top: 15px;
+            color: #d00000;
         }
     </style>
 </head>
@@ -74,27 +87,35 @@
 
     <div class="login-box">
 
-        <h1>Connexion</h1>
+        <h1>Bienvenue</h1>
+
+        <div class="subtitle">
+            Connectez-vous à votre espace
+        </div>
 
         <form id="loginForm">
 
             <label for="username">Nom d'utilisateur</label>
-            <input 
-                type="text" 
-                id="username" 
-                placeholder="Entrez votre nom"
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Nom d'utilisateur"
                 required
             >
 
             <label for="password">Mot de passe</label>
-            <input 
-                type="password" 
-                id="password" 
-                placeholder="Entrez votre mot de passe"
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Mot de passe"
                 required
             >
 
-            <button type="submit">Se connecter</button>
+            <button type="submit">
+                Se connecter
+            </button>
 
         </form>
 
@@ -103,6 +124,7 @@
     </div>
 
     <script>
+
         document.getElementById("loginForm").addEventListener("submit", function(event) {
 
             event.preventDefault();
@@ -110,16 +132,24 @@
             const username = document.getElementById("username").value;
             const password = document.getElementById("password").value;
 
-            // Simple test uniquement
             if (username === "admin" && password === "1234") {
-                document.getElementById("message").textContent =
-                    "Connexion réussie !";
+
+                // Enregistrer temporairement la connexion
+                sessionStorage.setItem("loggedIn", "true");
+                sessionStorage.setItem("username", username);
+
+                // Aller vers le tableau de bord
+                window.location.href = "dashboard.html";
+
             } else {
+
                 document.getElementById("message").textContent =
                     "Nom d'utilisateur ou mot de passe incorrect.";
+
             }
 
         });
+
     </script>
 
 </body>
