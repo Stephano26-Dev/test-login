@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tableau de bord</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+        }
+
+        /* BARRE DU HAUT */
+
+        header {
+            height: 65px;
+            background: #1e293b;
+            color: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 25px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+        .user-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logout {
+            background: #ef4444;
+            color: white;
+            border: none;
+
+            padding: 9px 15px;
+            border-radius: 6px;
+
+            cursor: pointer;
+        }
+
+        .logout:hover {
+            background: #dc2626;
+        }
+
+
+        /* CONTENU */
+
+        .container {
+            padding: 30px;
+        }
+
+        .welcome {
+            margin-bottom: 30px;
+        }
+
+        .welcome h1 {
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .welcome p {
+            color: #64748b;
+        }
+
+
+        /* CARTES */
+
+        .cards {
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+
+            padding: 25px;
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+            color: #64748b;
+        }
+
+        .number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+
+        /* MENU */
+
+        .menu {
+            margin-top: 30px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(180px, 1fr));
+
+            gap: 15px;
+        }
+
+        .menu button {
+            background: white;
+
+            border: none;
+
+            padding: 20px;
+
+            border-radius: 10px;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        .menu button:hover {
+            background: #e8efff;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        MON APPLICATION
+    </div>
+
+    <div class="user-area">
+
+        <span id="username"></span>
+
+        <button class="logout" onclick="logout()">
+            Déconnexion
+        </button>
+
+    </div>
+
+</header>
+
+
+<div class="container">
+
+
+    <div class="welcome">
+
+        <h1>Tableau de bord</h1>
+
+        <p>
+            Bienvenue dans votre espace de travail.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>Projets</h3>
+
+            <div class="number">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Tâches</h3>
+
+            <div class="number">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Utilisateurs</h3>
+
+            <div class="number">
+                1
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>Notifications</h3>
+
+            <div class="number">
+                0
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="menu">
+
+        <button>
+            📁 Mes projets
+        </button>
+
+        <button>
+            📋 Tâches
+        </button>
+
+        <button>
+            👥 Utilisateurs
+        </button>
+
+        <button>
+            ⚙️ Paramètres
+        </button>
+
+    </div>
+
+
+</div>
+
+
+<script>
+
+
+    // Vérifier si l'utilisateur est connecté
+
+    if (sessionStorage.getItem("loggedIn") !== "true") {
+
+        window.location.href = "index.html";
+
+    }
+
+
+    // Afficher le nom
+
+    const username =
+        sessionStorage.getItem("username");
+
+    document.getElementById("username").textContent =
+        "👤 " + username;
+
+
+    // Déconnexion
+
+    function logout() {
+
+        sessionStorage.clear();
+
+        window.location.href = "index.html";
+
+    }
+
+
+</script>
+
+
+</body>
+
+</html>
